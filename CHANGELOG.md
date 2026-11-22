@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.4.9.36 - 2026-11-22
+
+- Add OpenAI `gpt-6.2-astra` and `gpt-6.2-sol` (released November 17, 2026; stable; 1,050,000 context, 922,000 max input, 128,000 output; text+image input). The active Chat Completions route accepts `low|medium|high|xhigh` (provider default `medium`) and rejects `none`, `minimal` and the model-index `max` (wire-verified November 22). Only the default temperature is accepted and `top_p` is unsupported, so temperature is omitted unconditionally like the rest of the GPT-6 family. Tool calling requires Responses.
+- Add Google `gemini-4-neon` (GA November 18, paid tier only): unified 1,048,576-token input/thinking/output window, 65,536 synchronous hop for streaming and REST non-streaming, long decode within the remaining window, `low|medium|high|xhigh` thinking with provider default `high`; `minimal` and multiple candidates are rejected. Sampling, numeric budgets, `candidate_count` and explicit caching are omitted, matching Hydrogen.
+- xAI ended `grok-build-0.1` on November 19, 2026; authenticated calls to it and every `grok-code-fast*` slug now return HTTP 404. Remove it from current selectors and resolve `grok-build-0.1`, `grok-code-fast`, `grok-code-fast-1` and `grok-code-fast-1-0825` locally to `grok-4.7`, which xAI recommends for code and which Grok Build itself now uses. Retired IDs are never sent upstream and inherit Grok 4.7's 500,000 context and `low|medium|high|xhigh` levels; saved flows without a level keep the provider default.
+- Defaults, `*-latest` aliases and every other current thinking contract are unchanged (re-verified on the wire November 22). Current selector rows 46 -> 48; compatibility rows 113 -> 115.
+
 ## 7.4.9.33 - 2026-11-01
 
 - Add OpenAI `gpt-6.1-terra` (released October 26, 2026; stable; 1,050,000 context, 922,000 max input, 128,000 output; text+image input). The active Chat Completions route accepts `none|low|medium|high|xhigh` (provider default `medium`) and rejects `minimal` and the Responses-only `max` (wire-verified November 1). Non-default `temperature` is omitted unconditionally and function tools on Chat Completions require `none`, matching the GPT-6 family.

@@ -1606,6 +1606,7 @@
       },
       "metadata": {
         "context_window": 400000,
+        "max_input_tokens": 272000,
         "max_output_tokens": 128000,
         "input_modalities": [
           "text",
@@ -1692,7 +1693,7 @@
         "retrieved": "2026-11-15",
         "released": "2026-11-09",
         "preserved_thinking_note": "Thinking blocks are conversation-prefix and account bound. Keep prior returned blocks unchanged; VectorVault text chat does not replay provider thinking blocks.",
-        "zero_data_retention_note": "Requires 30-day provider data retention; not available under zero data retention unless expressly authorized by Anthropic. Do not select for workloads requiring those controls without provider authorization.",
+        "zero_data_retention_note": "Standard requests require 30-day provider data retention. Legacy zero data retention (Legacy ZDR) is unavailable unless expressly authorized by Anthropic. Eligible organizations can use this Covered Model under Enterprise Frontier Safeguards (EFS) ZDR (beta) only for Messages API requests in an Anthropic-approved, explicitly configured EFS workspace. EFS does not cover data stored by ancillary Claude Platform features. Do not assume VectorVault traffic is covered by EFS.",
         "thinking_always_on": true,
         "unsupported_tool_choice": [
           "any",
@@ -2220,7 +2221,13 @@
         ],
         "output_modalities": [
           "text"
-        ]
+        ],
+        "release_stage": "deprecated",
+        "deprecated": "2026-11-23",
+        "retirement": "2027-01-22",
+        "replacement": "claude-opus-5-5",
+        "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "retrieved": "2026-11-29"
       }
     },
     {
@@ -4434,7 +4441,7 @@
     },
     "anthropic_deprecations": {
       "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
-      "retrieved": "2026-11-01"
+      "retrieved": "2026-11-29"
     },
     "openai_deprecations": {
       "url": "https://developers.openai.com/api/docs/deprecations",
@@ -4473,9 +4480,21 @@
     "gemini-4-neon": "https://aistudio.google.com/docs/models/gemini-4-neon",
     "gemini-4-neon-changes": "https://aistudio.google.com/docs/whats-new-gemini-4-neon",
     "xai_release_notes": "https://docs.x.ai/developers/release-notes",
-    "xai_grok_build_eol": "https://docs.x.ai/developers/release-notes#grok-build-01-end-of-life"
+    "xai_grok_build_eol": "https://docs.x.ai/developers/release-notes#grok-build-01-end-of-life",
+    "anthropic_data_retention": {
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements",
+      "retrieved": "2026-11-29"
+    },
+    "anthropic_efs": {
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview",
+      "retrieved": "2026-11-29"
+    },
+    "openai_chat_latest": {
+      "url": "https://developers.openai.com/api/docs/models/chat-latest",
+      "retrieved": "2026-11-29"
+    }
   },
-  "catalog_date": "2026-11-22",
+  "catalog_date": "2026-11-29",
   "omitted_thinking_level_behavior": "Omit all provider thinking/reasoning fields and preserve historical provider defaults.",
-  "catalog_version": "2026-11-22"
+  "catalog_version": "2026-11-29"
 }

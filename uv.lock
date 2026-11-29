@@ -1501,7 +1501,7 @@ wheels = [
 
 [[package]]
 name = "vector-vault"
-version = "7.4.9.36"
+version = "7.4.9.37"
 source = { editable = "." }
 dependencies = [
     { name = "annoy" },

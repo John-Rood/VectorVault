@@ -61,4 +61,4 @@ def test_selector_payload_defaults_and_account_restricted_flash_lite():
     assert 'gemini-2.5-flash-lite' not in current
     # Google explicitly says Flash-Lite is not part of the Nov 2 deprecation.
     assert get_model_capability('gemini-2.5-flash-lite')['metadata'].get('release_stage') != 'deprecated'
-    assert load_model_catalog()['catalog_version'] == '2026-11-22'
+    assert load_model_catalog()['catalog_version'] == '2026-11-29'

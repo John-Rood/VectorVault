@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.4.9.37 - 2026-11-29
+
+- Record Anthropic's November 23 deprecation of Claude Opus 4.5 (`claude-opus-4-5` and `claude-opus-4-5-20251101`), January 22, 2027 retirement and recommended replacement `claude-opus-5-5`. Keep the cataloged undated ID selectable and preserve its upstream route and saved thinking settings; this release does not reroute either spelling.
+- Clarify Claude Fable 5.2 retention: standard requests require 30-day retention; Legacy ZDR is unavailable unless expressly authorized. EFS ZDR (beta) is limited to eligible, approved, explicitly configured Messages API workspaces and does not cover ancillary feature stores. No VectorVault enrollment is implied.
+- Record OpenAI's documented 272,000 maximum input tokens for `chat-latest`. Its rolling ID, 400,000 context, 128,000 maximum output and SDK reasoning behavior are unchanged.
+- Metadata only; no provider adapter, aliases, defaults, selectors or invocation settings change.
+
 ## 7.4.9.36 - 2026-11-22
 
 - Add OpenAI `gpt-6.2-astra` and `gpt-6.2-sol` (released November 17, 2026; stable; 1,050,000 context, 922,000 max input, 128,000 output; text+image input). The active Chat Completions route accepts `low|medium|high|xhigh` (provider default `medium`) and rejects `none`, `minimal` and the model-index `max` (wire-verified November 22). Only the default temperature is accepted and `top_p` is unsupported, so temperature is omitted unconditionally like the rest of the GPT-6 family. Tool calling requires Responses.

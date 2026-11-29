@@ -35,7 +35,7 @@ RETIRED_XAI = ['grok-build-0.1', 'grok-code-fast', 'grok-code-fast-1', 'grok-cod
 
 def test_catalog_version_defaults_and_counts():
     catalog = load_model_catalog()
-    assert catalog['catalog_version'] == catalog['catalog_date'] == '2026-11-22'
+    assert catalog['catalog_version'] == catalog['catalog_date'] == '2026-11-29'
     # New models are explicit choices; no existing flow or default moves.
     assert catalog['defaults'] == {
         'openai': 'gpt-6-astra', 'anthropic': 'claude-opus-5-5',

@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.4.9.38 - 2026-12-06
+
+- Route both retired Claude Sonnet 4.5 IDs to Claude Sonnet 5.5 on the direct Claude API, keeping them out of current selectors and preserving omitted thinking and effort. The substitute itself defaults to adaptive thinking.
+- Refresh OpenAI’s December 11 replacement advisories without switching existing routes early. Pro mode remains Responses-only. Note the end of Claude Opus 4.8 fast mode; the VectorVault adapter did not send `speed`.
+- Record Gemini’s completed 2.5 Pro/Flash provider redirects, its planned December 15 Argon redirect to Carbon, and updated Gemini 4 caching and Carbon/Argon pricing. Keep Argon selectable to preserve saved effort; no Gemini adapter, alias, or settings change.
+
 ## 7.4.9.37 - 2026-11-29
 
 - Record Anthropic's November 23 deprecation of Claude Opus 4.5 (`claude-opus-4-5` and `claude-opus-4-5-20251101`), January 22, 2027 retirement and recommended replacement `claude-opus-5-5`. Keep the cataloged undated ID selectable and preserve its upstream route and saved thinking settings; this release does not reroute either spelling.

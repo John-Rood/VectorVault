@@ -17,7 +17,7 @@ def test_argon_stable_unified_context_long_decode_metadata():
     assert model in GEMINI_MULTIMODAL_MODELS
     assert model in GEMINI_THINKING_MODELS
     assert metadata['released'] == '2026-10-13'
-    assert metadata['release_stage'] == 'ga'
+    assert metadata['release_stage'] == 'deprecated'
     assert metadata['context_accounting'] == 'unified_input_thinking_output'
     assert metadata['max_output_tokens'] == 1_048_576
     assert metadata['default_max_output_tokens'] == 65_536

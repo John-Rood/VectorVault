@@ -22,7 +22,7 @@ def test_google_deprecations_are_hidden_without_premature_local_routing(model, r
     assert metadata['deprecated'] == '2026-11-02'
     assert metadata['provider_redirect_date'] == '2026-12-01'
     assert metadata['replacement'] == replacement
-    assert 'before that date' in metadata['deprecation_note']
+    assert 'as of 2026-12-01' in metadata['deprecation_note']
 
 @pytest.mark.parametrize('model', DEPRECATED)
 def test_legacy_budget_only_models_do_not_acquire_named_thinking_levels(model):
@@ -61,4 +61,4 @@ def test_selector_payload_defaults_and_account_restricted_flash_lite():
     assert 'gemini-2.5-flash-lite' not in current
     # Google explicitly says Flash-Lite is not part of the Nov 2 deprecation.
     assert get_model_capability('gemini-2.5-flash-lite')['metadata'].get('release_stage') != 'deprecated'
-    assert load_model_catalog()['catalog_version'] == '2026-11-29'
+    assert load_model_catalog()['catalog_version'] == '2026-12-06'

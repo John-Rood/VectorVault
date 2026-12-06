@@ -71,11 +71,11 @@ def test_gpt_6_1_terra_payloads_omit_sampling_and_keep_omission():
 
 
 DEC_11_SHUTDOWNS = {
-    'o3': 'gpt-5.6-sol',
-    'gpt-5-mini': 'gpt-5.6-terra',
-    'gpt-5-nano': 'gpt-5.6-luna',
-    'gpt-5': 'gpt-5.6-sol',
-    'o3-pro': 'gpt-5.6-sol',
+    'o3': 'gpt-6.2-sol',
+    'gpt-5-mini': 'gpt-6.1-terra',
+    'gpt-5-nano': 'gpt-6-luna',
+    'gpt-5': 'gpt-6.2-sol',
+    'o3-pro': 'gpt-6.2-sol',
 }
 
 

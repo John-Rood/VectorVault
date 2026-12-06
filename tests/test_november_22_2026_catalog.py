@@ -35,7 +35,7 @@ RETIRED_XAI = ['grok-build-0.1', 'grok-code-fast', 'grok-code-fast-1', 'grok-cod
 
 def test_catalog_version_defaults_and_counts():
     catalog = load_model_catalog()
-    assert catalog['catalog_version'] == catalog['catalog_date'] == '2026-11-29'
+    assert catalog['catalog_version'] == catalog['catalog_date'] == '2026-12-06'
     # New models are explicit choices; no existing flow or default moves.
     assert catalog['defaults'] == {
         'openai': 'gpt-6-astra', 'anthropic': 'claude-opus-5-5',
@@ -45,7 +45,7 @@ def test_catalog_version_defaults_and_counts():
     assert resolve_model_alias('grok-latest') == 'grok-4.3'
     current = serialize_model_catalog(frontend=True)['models']
     assert len(current) == 48  # includes the synthetic "default" row (46 - 1 + 3)
-    assert len(serialize_model_catalog(frontend=False)['models']) == 115
+    assert len(serialize_model_catalog(frontend=False)['models']) == 116
 
 
 @pytest.mark.parametrize('model,cutoff', sorted(GPT_62.items()))
@@ -175,8 +175,8 @@ def test_selector_and_compatibility_rows():
         assert rows[model]['alias_for'] == 'grok-4.7'
     # grok-build-latest is an xAI alias for grok-4.5 and is unaffected.
     assert resolve_model_alias('grok-build-latest') == 'grok-4.5'
-    # Upcoming retirements stay hidden but still call themselves until their dates.
-    assert resolve_model_alias('claude-sonnet-4-5') == 'claude-sonnet-4-5'
+    # Sonnet retirement is confirmed; upcoming OpenAI models still call themselves.
+    assert resolve_model_alias('claude-sonnet-4-5') == 'claude-sonnet-5-5'
     assert MODEL_METADATA['claude-sonnet-4-5']['retirement'] == '2026-11-30'
     for model in ('o3', 'gpt-5-mini', 'gpt-5-nano'):
         assert resolve_model_alias(model) == model

@@ -11,7 +11,7 @@ from vectorvault.model_catalog import (
 
 
 # The SDK compatibility serializer omits the synthetic default row; the API adds it.
-@pytest.mark.parametrize('frontend,count', [(True, 48), (False, 115)])
+@pytest.mark.parametrize('frontend,count', [(True, 48), (False, 116)])
 def test_opus_deprecation_is_advisory(frontend, count):
     opus = 'claude-opus-4-5'
     dated = 'claude-opus-4-5-20251101'

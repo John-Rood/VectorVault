@@ -125,9 +125,10 @@
         "wire_verified": "2026-10-04: Chat Completions accepted omission and low|medium|high|xhigh; invalid efforts rejected before inference.",
         "deprecated": "2026-06-11",
         "retirement": "2026-12-11",
-        "replacement": "gpt-5.6-sol",
+        "replacement": "gpt-6.2-sol",
         "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-        "deprecation_verified": "2026-11-01: GET /v1/models/o3 reports shutdown_date 2026-12-11 for the undated ID itself (not only the dated snapshot); still callable until shutdown."
+        "deprecation_verified": "2026-11-01: GET /v1/models/o3 reports shutdown_date 2026-12-11 for the undated ID itself (not only the dated snapshot); still callable until shutdown.",
+        "replacement_verified": "2026-12-06"
       }
     },
     {
@@ -164,10 +165,11 @@
         "wire_verified": "2026-10-04: Chat Completions returned 404: not a chat model.",
         "deprecated": "2026-06-11",
         "retirement": "2026-12-11",
-        "replacement": "gpt-5.6-sol",
+        "replacement": "gpt-6.2-sol",
         "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
         "deprecation_verified": "2026-11-01: GET /v1/models/o3-pro reports shutdown_date 2026-12-11 for the undated ID itself (not only the dated snapshot); still callable until shutdown.",
-        "replacement_note": "gpt-5.6-sol with reasoning.mode pro (Responses)"
+        "replacement_note": "OpenAI recommends gpt-6.2-sol with reasoning.mode: pro in the Responses API; not an equivalent Chat Completions route.",
+        "replacement_verified": "2026-12-06"
       }
     },
     {
@@ -300,9 +302,10 @@
         "release_stage": "deprecated",
         "deprecated": "2026-06-11",
         "retirement": "2026-12-11",
-        "replacement": "gpt-5.6-sol",
+        "replacement": "gpt-6.2-sol",
         "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-        "deprecation_verified": "2026-11-01: GET /v1/models/gpt-5 reports shutdown_date 2026-12-11 for the undated ID itself (not only the dated snapshot); still callable until shutdown."
+        "deprecation_verified": "2026-11-01: GET /v1/models/gpt-5 reports shutdown_date 2026-12-11 for the undated ID itself (not only the dated snapshot); still callable until shutdown.",
+        "replacement_verified": "2026-12-06"
       }
     },
     {
@@ -1195,9 +1198,10 @@
         "sampling_note": "Non-default temperature is unsupported on active Chat Completions; the SDK omits temperature even when thinking_level is absent.",
         "deprecated": "2026-06-11",
         "retirement": "2026-12-11",
-        "replacement": "gpt-5.6-terra",
+        "replacement": "gpt-6.1-terra",
         "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-        "deprecation_verified": "2026-11-01: GET /v1/models/gpt-5-mini reports shutdown_date 2026-12-11 for the undated ID itself (not only the dated snapshot); still callable until shutdown."
+        "deprecation_verified": "2026-11-01: GET /v1/models/gpt-5-mini reports shutdown_date 2026-12-11 for the undated ID itself (not only the dated snapshot); still callable until shutdown.",
+        "replacement_verified": "2026-12-06"
       }
     },
     {
@@ -1246,9 +1250,10 @@
         "sampling_note": "Non-default temperature is unsupported on active Chat Completions; the SDK omits temperature even when thinking_level is absent.",
         "deprecated": "2026-06-11",
         "retirement": "2026-12-11",
-        "replacement": "gpt-5.6-luna",
+        "replacement": "gpt-6-luna",
         "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-        "deprecation_verified": "2026-11-01: GET /v1/models/gpt-5-nano reports shutdown_date 2026-12-11 for the undated ID itself (not only the dated snapshot); still callable until shutdown."
+        "deprecation_verified": "2026-11-01: GET /v1/models/gpt-5-nano reports shutdown_date 2026-12-11 for the undated ID itself (not only the dated snapshot); still callable until shutdown.",
+        "replacement_verified": "2026-12-06"
       }
     },
     {
@@ -2112,7 +2117,10 @@
           "code_execution",
           "browser_use",
           "computer_use"
-        ]
+        ],
+        "fast_mode_supported": false,
+        "fast_mode_removed": "2026-11-30",
+        "fast_mode_source": "https://platform.claude.com/docs/en/build-with-claude/fast-mode"
       }
     },
     {
@@ -2310,7 +2318,7 @@
       "provider": "anthropic",
       "context_window": 200000,
       "frontend": false,
-      "alias_for": null,
+      "alias_for": "claude-sonnet-5-5",
       "thinking": {
         "supported": false,
         "levels": [],
@@ -2330,13 +2338,57 @@
         "output_modalities": [
           "text"
         ],
-        "release_stage": "deprecated",
+        "release_stage": "retired",
         "deprecated": "2026-09-30",
         "retirement": "2026-11-30",
         "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
-        "retrieved": "2026-10-25",
+        "retrieved": "2026-12-06",
         "source_context": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
-        "models_api_verified": "2026-10-25: GET /v1/models reports max_input_tokens 200000, max_tokens 64000 for claude-sonnet-4-5-20250929."
+        "models_api_verified": "2026-10-25: GET /v1/models reports max_input_tokens 200000, max_tokens 64000 for claude-sonnet-4-5-20250929.",
+        "replacement": "claude-sonnet-5-5",
+        "local_substitute": "claude-sonnet-5-5",
+        "retirement_source": "https://platform.claude.com/docs/en/release-notes/overview",
+        "migration_source": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45",
+        "compatibility_note": "Anthropic retired both Sonnet 4.5 spellings on its direct Claude API on November 30. Requests now use Sonnet 5.5. Omit thinking and effort when not set; the replacement uses adaptive thinking by default and does not accept legacy sampling. The legacy ID keeps its conservative 200,000-token map entry."
+      }
+    },
+    {
+      "id": "claude-sonnet-4-5-20250929",
+      "provider": "anthropic",
+      "context_window": 200000,
+      "frontend": false,
+      "alias_for": "claude-sonnet-5-5",
+      "thinking": {
+        "supported": false,
+        "levels": [],
+        "default": null,
+        "omitted_behavior": "no_provider_parameter",
+        "translation": null,
+        "adaptive_thinking": false,
+        "omit_parameters": []
+      },
+      "metadata": {
+        "context_window": 200000,
+        "max_output_tokens": 64000,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "release_stage": "retired",
+        "deprecated": "2026-09-30",
+        "retirement": "2026-11-30",
+        "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "retrieved": "2026-12-06",
+        "source_context": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "models_api_verified": "2026-10-25: GET /v1/models reports max_input_tokens 200000, max_tokens 64000 for claude-sonnet-4-5-20250929.",
+        "replacement": "claude-sonnet-5-5",
+        "local_substitute": "claude-sonnet-5-5",
+        "retirement_source": "https://platform.claude.com/docs/en/release-notes/overview",
+        "migration_source": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45",
+        "compatibility_note": "Anthropic retired both Sonnet 4.5 spellings on its direct Claude API on November 30. Requests now use Sonnet 5.5. Omit thinking and effort when not set; the replacement uses adaptive thinking by default and does not accept legacy sampling. The legacy ID keeps its conservative 200,000-token map entry."
       }
     },
     {
@@ -3418,7 +3470,11 @@
         "recommended_http_timeout_seconds": 1200,
         "computer_use_ga": "2026-11-10",
         "long_decode_note": "Input, thinking and output share 1,048,576 tokens. Default output limit is 65,536; REST non-streaming hops cap at 32,768 and streaming at 65,536. Generate Content client-side continuation can reach the remaining window; Interactions additionally supports background execution. Token counts include thinking.",
-        "thinking_note": "Named levels only; no minimal/off or numeric budget control. The provider ignores in-range sampling values; VectorVault omits sampling, candidate_count and explicit cached_content. Omitted thinking preserves the provider default medium."
+        "thinking_note": "Named levels only; no minimal/off or numeric budget control. The provider ignores in-range sampling values; VectorVault omits sampling, candidate_count and explicit cached_content. Omitted thinking preserves the provider default medium.",
+        "durable_implicit_caching_note": "From 2026-12-04, Google may keep evicted implicit prefixes in encrypted SSD storage for up to 12 hours. This is best-effort and adds no storage fee. Projects with an approved ZDR exception remain RAM-only; no VectorVault ZDR status is implied.",
+        "caching_source": "https://aistudio.google.com/docs/caching#implicit-caching",
+        "pricing_note": "Google Standard paid-tier rates from 2026-12-01: $4 input, $0.20 cached input, and $20 output (including thinking) per million tokens.",
+        "pricing_source": "https://aistudio.google.com/docs/changelog#12-01-2026"
       }
     },
     {
@@ -3510,7 +3566,9 @@
           "tool_retrieval (Interactions API only)"
         ],
         "wire_verified": "2026-11-22: Generate Content accepted omission and LOW|MEDIUM|HIGH|XHIGH; rejected MINIMAL and candidateCount=2. In-range temperature/topP/topK are ignored, so VectorVault omits them.",
-        "positioning_note": "Google positions Neon between Hydrogen (everyday default) and Carbon (hardest problems)."
+        "positioning_note": "Google positions Neon between Hydrogen (everyday default) and Carbon (hardest problems).",
+        "durable_implicit_caching_note": "From 2026-12-04, Google may keep evicted implicit prefixes in encrypted SSD storage for up to 12 hours. This is best-effort and adds no storage fee. Projects with an approved ZDR exception remain RAM-only; no VectorVault ZDR status is implied.",
+        "caching_source": "https://aistudio.google.com/docs/caching#implicit-caching"
       }
     },
     {
@@ -3595,7 +3653,9 @@
         "recommended_http_timeout_seconds": 1200,
         "computer_use_ga": "2026-11-12",
         "long_decode_note": "Input, thinking and output share 1,048,576 tokens. Default output limit is 65,536; REST non-streaming hops cap at 65,536 and streaming at 65,536. Generate Content client-side continuation can reach the remaining window; Interactions additionally supports background execution. Token counts include thinking.",
-        "thinking_note": "Named levels only; no minimal/off or numeric budget control. The provider ignores in-range sampling values; VectorVault omits sampling, candidate_count and explicit cached_content. Omitted thinking preserves the provider default high."
+        "thinking_note": "Named levels only; no minimal/off or numeric budget control. The provider ignores in-range sampling values; VectorVault omits sampling, candidate_count and explicit cached_content. Omitted thinking preserves the provider default high.",
+        "durable_implicit_caching_note": "From 2026-12-04, Google may keep evicted implicit prefixes in encrypted SSD storage for up to 12 hours. This is best-effort and adds no storage fee. Projects with an approved ZDR exception remain RAM-only; no VectorVault ZDR status is implied.",
+        "caching_source": "https://aistudio.google.com/docs/caching#implicit-caching"
       }
     },
     {
@@ -3663,7 +3723,7 @@
           "computer_use"
         ],
         "caching": "implicit_only",
-        "release_stage": "ga",
+        "release_stage": "deprecated",
         "released": "2026-10-13",
         "source": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
         "retrieved": "2026-10-18",
@@ -3677,7 +3737,16 @@
         ],
         "thinking_always_on": true,
         "recommended_http_timeout_seconds": 1200,
-        "computer_use_ga": "2026-10-30 (https://ai.google.dev/gemini-api/docs/changelog; supported model list https://ai.google.dev/gemini-api/docs/computer-use#model-versions)"
+        "computer_use_ga": "2026-10-30 (https://ai.google.dev/gemini-api/docs/changelog; supported model list https://ai.google.dev/gemini-api/docs/computer-use#model-versions)",
+        "deprecated": "2026-12-01",
+        "provider_redirect_date": "2026-12-15",
+        "replacement": "gemini-4-carbon",
+        "deprecation_source": "https://aistudio.google.com/docs/deprecations#gemini-4-models",
+        "deprecation_note": "Google plans to route the original Argon ID to Carbon on December 15. VectorVault retains this picker row and its existing levels so already-saved explicit thinking is not cleared; choose Carbon for new work.",
+        "durable_implicit_caching_note": "From 2026-12-04, Google may keep evicted implicit prefixes in encrypted SSD storage for up to 12 hours. This is best-effort and adds no storage fee. Projects with an approved ZDR exception remain RAM-only; no VectorVault ZDR status is implied.",
+        "caching_source": "https://aistudio.google.com/docs/caching#implicit-caching",
+        "pricing_note": "Google Standard paid-tier rates from 2026-12-01: $4 input, $0.20 cached input, and $20 output (including thinking) per million tokens.",
+        "pricing_source": "https://aistudio.google.com/docs/changelog#12-01-2026"
       }
     },
     {
@@ -4049,8 +4118,8 @@
         "provider_redirect_date": "2026-12-01",
         "replacement": "gemini-3.8-flash",
         "source": "https://aistudio.google.com/docs/deprecations",
-        "retrieved": "2026-11-08",
-        "deprecation_note": "Deprecated by Google on 2026-11-02 and unavailable in new selectors. Effective 2026-12-01, Google automatically routes requests to gemini-3.8-flash; review thought signatures, thinking_budget migration and sampling compatibility before that date. Retained without a premature local alias for saved flows; current budget-only thinking behavior is unchanged."
+        "retrieved": "2026-12-06",
+        "deprecation_note": "Deprecated by Google on 2026-11-02. According to Google, as of 2026-12-01 the provider routes the original ID to gemini-3.8-flash at the replacement model’s rates. VectorVault preserves the saved model ID and does not add a local alias or named thinking levels. Review thought signatures, thinking_budget and sampling when migrating explicitly."
       }
     },
     {
@@ -4083,8 +4152,8 @@
         "provider_redirect_date": "2026-12-01",
         "replacement": "gemini-3.5-flash-lite",
         "source": "https://aistudio.google.com/docs/deprecations",
-        "retrieved": "2026-11-08",
-        "deprecation_note": "Deprecated by Google on 2026-11-02 and unavailable in new selectors. Effective 2026-12-01, Google automatically routes requests to gemini-3.5-flash-lite; review thought signatures, thinking_budget migration and sampling compatibility before that date. Retained without a premature local alias for saved flows; current budget-only thinking behavior is unchanged."
+        "retrieved": "2026-12-06",
+        "deprecation_note": "Deprecated by Google on 2026-11-02. According to Google, as of 2026-12-01 the provider routes the original ID to gemini-3.5-flash-lite at the replacement model’s rates. VectorVault preserves the saved model ID and does not add a local alias or named thinking levels. Review thought signatures, thinking_budget and sampling when migrating explicitly."
       }
     },
     {
@@ -4494,7 +4563,7 @@
       "retrieved": "2026-11-29"
     }
   },
-  "catalog_date": "2026-11-29",
+  "catalog_date": "2026-12-06",
   "omitted_thinking_level_behavior": "Omit all provider thinking/reasoning fields and preserve historical provider defaults.",
-  "catalog_version": "2026-11-29"
+  "catalog_version": "2026-12-06"
 }

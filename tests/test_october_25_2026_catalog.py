@@ -95,12 +95,12 @@ def test_o4_mini_rejects_levels_its_substitute_rejects():
         validate_thinking_level('o4-mini', 'max')
 
 
-def test_claude_sonnet_4_5_context_matches_models_api():
+def test_claude_sonnet_4_5_preserves_legacy_limit_and_resolves_replacement_capability():
     assert ANTHROPIC_MODELS['claude-sonnet-4-5'] == 200_000
     capability = get_model_capability('claude-sonnet-4-5')
-    assert capability['context_window'] == 200_000
-    assert capability['metadata']['context_window'] == 200_000
-    assert capability['metadata']['max_output_tokens'] == 64_000
+    assert capability['resolved_model'] == 'claude-sonnet-5-5'
+    assert capability['context_window'] == 1_000_000
+    assert capability['metadata']['max_output_tokens'] == 128_000
 
 
 def test_defaults_and_catalog_version():

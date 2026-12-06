@@ -60,12 +60,13 @@ def test_october_release_preserves_prior_defaults_and_saved_model_aliases():
     assert resolve_model_alias('gemini-2.0-flash') == 'gemini-3.6-flash'
 
 
-def test_newly_deprecated_sonnet_45_remains_backend_only_until_retirement():
+def test_legacy_sonnet_45_remains_backend_only_after_retirement():
     from vectorvault.ai import get_all_models
     assert 'claude-sonnet-4-5' not in get_front_models()
     assert 'claude-sonnet-4-5' in get_all_models()
-    metadata = get_model_capability('claude-sonnet-4-5')['metadata']
-    assert metadata['release_stage'] == 'deprecated'
+    from vectorvault.ai import MODEL_METADATA
+    metadata = MODEL_METADATA['claude-sonnet-4-5']
+    assert metadata['release_stage'] == 'retired'
     assert metadata['deprecated'] == '2026-09-30'
     assert metadata['retirement'] == '2026-11-30'
     assert translate_thinking_level('claude-sonnet-4-5', None) == {}

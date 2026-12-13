@@ -4,7 +4,8 @@ import unittest
 from vectorvault import ai
 
 
-EXPECTED_CURRENT_MODEL_IDS = frozenset({'chat-latest',
+EXPECTED_CURRENT_MODEL_IDS = frozenset({'gpt-6.3-astra',
+ 'chat-latest',
  'claude-fable-5',
  'claude-fable-5-1',
  'claude-fable-5-2',
@@ -52,7 +53,10 @@ EXPECTED_CURRENT_MODEL_IDS = frozenset({'chat-latest',
  'grok-4.6',
  'grok-4.7',
  'grok-latest'})
-EXPECTED_COMPATIBILITY_MODEL_IDS = frozenset({'chat-latest',
+EXPECTED_COMPATIBILITY_MODEL_IDS = frozenset({'gpt-6.3-astra',
+ 'gpt-5-2025-08-07', 'gpt-5-mini-2025-08-07', 'gpt-5-nano-2025-08-07',
+ 'o3-2025-04-16', 'gpt-5-pro', 'gpt-5-pro-2025-10-06', 'o3-pro-2025-06-10',
+ 'chat-latest',
  'chatgpt-4o-latest',
  'chatgpt-latest',
  'claude-3-5-haiku-latest',

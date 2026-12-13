@@ -84,9 +84,9 @@
     {
       "id": "o3",
       "provider": "openai",
-      "context_window": 200000,
+      "context_window": 1050000,
       "frontend": false,
-      "alias_for": null,
+      "alias_for": "gpt-6.2-sol",
       "thinking": {
         "supported": true,
         "levels": [
@@ -107,28 +107,52 @@
         ]
       },
       "metadata": {
-        "source": "https://developers.openai.com/api/docs/models/o3",
-        "retrieved": "2026-10-04",
-        "release_stage": "deprecated",
-        "endpoints": [
-          "chat_completions",
-          "responses"
-        ],
-        "max_output_tokens": 100000,
-        "input_modalities": [
-          "text",
-          "image"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "wire_verified": "2026-10-04: Chat Completions accepted omission and low|medium|high|xhigh; invalid efforts rejected before inference.",
+        "release_stage": "retired",
         "deprecated": "2026-06-11",
         "retirement": "2026-12-11",
         "replacement": "gpt-6.2-sol",
         "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-        "deprecation_verified": "2026-11-01: GET /v1/models/o3 reports shutdown_date 2026-12-11 for the undated ID itself (not only the dated snapshot); still callable until shutdown.",
-        "replacement_verified": "2026-12-06"
+        "deprecation_verified": "2026-12-13: authenticated Chat Completions returned HTTP 404 after shutdown.",
+        "replacement_verified": "2026-12-13",
+        "local_substitute": "gpt-6.2-sol",
+        "migration_kind": "local_alias"
+      }
+    },
+    {
+      "id": "o3-2025-04-16",
+      "provider": "openai",
+      "context_window": 1050000,
+      "frontend": false,
+      "alias_for": "gpt-6.2-sol",
+      "thinking": {
+        "supported": true,
+        "levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "default": "medium",
+        "omitted_behavior": "provider_default",
+        "translation": {
+          "kind": "openai_reasoning_effort",
+          "parameter": "reasoning_effort"
+        },
+        "adaptive_thinking": false,
+        "omit_parameters": [
+          "temperature"
+        ]
+      },
+      "metadata": {
+        "release_stage": "retired",
+        "deprecated": "2026-06-11",
+        "retirement": "2026-12-11",
+        "replacement": "gpt-6.2-sol",
+        "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
+        "deprecation_verified": "2026-12-13: authenticated Chat Completions returned HTTP 404 after shutdown.",
+        "replacement_verified": "2026-12-13",
+        "local_substitute": "gpt-6.2-sol",
+        "migration_kind": "local_alias"
       }
     },
     {
@@ -149,7 +173,7 @@
       "metadata": {
         "source": "https://developers.openai.com/api/docs/models/o3-pro",
         "retrieved": "2026-10-04",
-        "release_stage": "deprecated",
+        "release_stage": "retired",
         "endpoints": [
           "responses"
         ],
@@ -161,15 +185,58 @@
         "output_modalities": [
           "text"
         ],
-        "chat_completions_tool_note": "Responses-only model; the active Chat Completions adapter cannot invoke it.",
+        "chat_completions_tool_note": "Retired Responses-only model. No VectorVault Chat Completions substitute.",
         "wire_verified": "2026-10-04: Chat Completions returned 404: not a chat model.",
         "deprecated": "2026-06-11",
         "retirement": "2026-12-11",
         "replacement": "gpt-6.2-sol",
         "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-        "deprecation_verified": "2026-11-01: GET /v1/models/o3-pro reports shutdown_date 2026-12-11 for the undated ID itself (not only the dated snapshot); still callable until shutdown.",
+        "deprecation_verified": "2026-12-13: authenticated Responses returned HTTP 404 after shutdown.",
         "replacement_note": "OpenAI recommends gpt-6.2-sol with reasoning.mode: pro in the Responses API; not an equivalent Chat Completions route.",
-        "replacement_verified": "2026-12-06"
+        "replacement_verified": "2026-12-13",
+        "chat_unavailable_reason": "This Responses-only model retired on 2026-12-11. Select a current model for VectorVault chat, or use gpt-6.2-sol with reasoning.mode: pro directly in the OpenAI Responses API. VectorVault Chat Completions does not offer Pro mode."
+      }
+    },
+    {
+      "id": "o3-pro-2025-06-10",
+      "provider": "openai",
+      "context_window": 200000,
+      "frontend": false,
+      "alias_for": null,
+      "thinking": {
+        "supported": false,
+        "levels": [],
+        "default": null,
+        "omitted_behavior": "no_provider_parameter",
+        "translation": null,
+        "adaptive_thinking": false,
+        "omit_parameters": []
+      },
+      "metadata": {
+        "source": "https://developers.openai.com/api/docs/models/o3-pro",
+        "retrieved": "2026-10-04",
+        "release_stage": "retired",
+        "endpoints": [
+          "responses"
+        ],
+        "max_output_tokens": 100000,
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "chat_completions_tool_note": "Retired Responses-only model. No VectorVault Chat Completions substitute.",
+        "wire_verified": "2026-10-04: Chat Completions returned 404: not a chat model.",
+        "deprecated": "2026-06-11",
+        "retirement": "2026-12-11",
+        "replacement": "gpt-6.2-sol",
+        "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
+        "deprecation_verified": "2026-12-13: authenticated Responses returned HTTP 404 after shutdown.",
+        "replacement_note": "OpenAI recommends gpt-6.2-sol with reasoning.mode: pro in the Responses API; not an equivalent Chat Completions route.",
+        "replacement_verified": "2026-12-13",
+        "chat_unavailable_reason": "This Responses-only model retired on 2026-12-11. Select a current model for VectorVault chat, or use gpt-6.2-sol with reasoning.mode: pro directly in the OpenAI Responses API. VectorVault Chat Completions does not offer Pro mode."
       }
     },
     {
@@ -286,9 +353,9 @@
     {
       "id": "gpt-5",
       "provider": "openai",
-      "context_window": 400000,
+      "context_window": 1050000,
       "frontend": false,
-      "alias_for": null,
+      "alias_for": "gpt-6.2-sol",
       "thinking": {
         "supported": false,
         "levels": [],
@@ -299,13 +366,42 @@
         "omit_parameters": []
       },
       "metadata": {
-        "release_stage": "deprecated",
+        "release_stage": "retired",
         "deprecated": "2026-06-11",
         "retirement": "2026-12-11",
         "replacement": "gpt-6.2-sol",
         "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-        "deprecation_verified": "2026-11-01: GET /v1/models/gpt-5 reports shutdown_date 2026-12-11 for the undated ID itself (not only the dated snapshot); still callable until shutdown.",
-        "replacement_verified": "2026-12-06"
+        "deprecation_verified": "2026-12-13: authenticated Chat Completions returned HTTP 404 after shutdown.",
+        "replacement_verified": "2026-12-13",
+        "local_substitute": "gpt-6.2-sol",
+        "migration_kind": "local_alias"
+      }
+    },
+    {
+      "id": "gpt-5-2025-08-07",
+      "provider": "openai",
+      "context_window": 1050000,
+      "frontend": false,
+      "alias_for": "gpt-6.2-sol",
+      "thinking": {
+        "supported": false,
+        "levels": [],
+        "default": null,
+        "omitted_behavior": "no_provider_parameter",
+        "translation": null,
+        "adaptive_thinking": false,
+        "omit_parameters": []
+      },
+      "metadata": {
+        "release_stage": "retired",
+        "deprecated": "2026-06-11",
+        "retirement": "2026-12-11",
+        "replacement": "gpt-6.2-sol",
+        "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
+        "deprecation_verified": "2026-12-13: authenticated Chat Completions returned HTTP 404 after shutdown.",
+        "replacement_verified": "2026-12-13",
+        "local_substitute": "gpt-6.2-sol",
+        "migration_kind": "local_alias"
       }
     },
     {
@@ -547,6 +643,81 @@
         "deprecated": "2026-10-01",
         "retirement": "2027-04-01",
         "replacement": "gpt-6-luna"
+      }
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "provider": "openai",
+      "context_window": 1050000,
+      "frontend": true,
+      "thinking": {
+        "supported": true,
+        "levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "default": "medium",
+        "omitted_behavior": "provider_default",
+        "translation": {
+          "kind": "openai_reasoning_effort",
+          "parameter": "reasoning_effort"
+        },
+        "adaptive_thinking": false,
+        "omit_parameters": [
+          "temperature",
+          "top_p",
+          "tools"
+        ]
+      },
+      "metadata": {
+        "max_input_tokens": 922000,
+        "max_output_tokens": 128000,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "endpoints": [
+          "chat_completions"
+        ],
+        "release_stage": "stable",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        "retrieved": "2026-12-13",
+        "released": "2026-12-11",
+        "knowledge_cutoff": "2026-05-18",
+        "wire_verified": "2026-12-13: Chat Completions accepted omission, low|medium|high|xhigh, streaming, and image input. It rejected none|minimal|max, non-default temperature, top_p, and tools with explicit reasoning.",
+        "unsupported_parameters": [
+          "temperature",
+          "top_p",
+          "tools",
+          "tool_choice"
+        ],
+        "responses_note": "Audio input, video_read, persistent reasoning, max effort, and tools are not available on the VectorVault chat adapter.",
+        "pricing_note": "Standard per 1M text tokens: $8 input, $0.40 cached input, $40 output, $10 cache writes (30 min) or $20 (12 hr). Above 272,000 input tokens, rates for the entire request are $16, $0.80, $60, $20, and $40 respectively.",
+        "pricing_usd_per_million_text_tokens": {
+          "standard": {
+            "input": 8,
+            "cached_input": 0.4,
+            "output": 40,
+            "cache_write_30m": 10,
+            "cache_write_12h": 20
+          },
+          "long_context": {
+            "applies_above_input_tokens": 272000,
+            "input": 16,
+            "cached_input": 0.8,
+            "output": 60,
+            "cache_write_30m": 20,
+            "cache_write_12h": 40
+          }
+        },
+        "summary": "GPT-6.3 flagship for complex coding, visual design, and research."
       }
     },
     {
@@ -1155,9 +1326,9 @@
     {
       "id": "gpt-5-mini",
       "provider": "openai",
-      "context_window": 400000,
+      "context_window": 1050000,
       "frontend": false,
-      "alias_for": null,
+      "alias_for": "gpt-6.1-terra",
       "thinking": {
         "supported": true,
         "levels": [
@@ -1178,38 +1349,68 @@
         ]
       },
       "metadata": {
-        "source": "https://developers.openai.com/api/docs/models/gpt-5-mini",
-        "retrieved": "2026-10-04",
-        "release_stage": "deprecated",
-        "endpoints": [
-          "chat_completions",
-          "responses"
-        ],
-        "max_output_tokens": 128000,
-        "input_modalities": [
-          "text",
-          "image"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "wire_verified": "2026-10-04: Chat Completions accepted omission and minimal|low|medium|high; invalid efforts rejected before inference.",
-        "max_input_tokens": 272000,
-        "sampling_note": "Non-default temperature is unsupported on active Chat Completions; the SDK omits temperature even when thinking_level is absent.",
+        "release_stage": "retired",
         "deprecated": "2026-06-11",
         "retirement": "2026-12-11",
         "replacement": "gpt-6.1-terra",
         "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-        "deprecation_verified": "2026-11-01: GET /v1/models/gpt-5-mini reports shutdown_date 2026-12-11 for the undated ID itself (not only the dated snapshot); still callable until shutdown.",
-        "replacement_verified": "2026-12-06"
+        "deprecation_verified": "2026-12-13: authenticated Chat Completions returned HTTP 404 after shutdown.",
+        "replacement_verified": "2026-12-13",
+        "local_substitute": "gpt-6.1-terra",
+        "replacement_note": "Saved legacy minimal effort is sent as low; omitted effort stays omitted.",
+        "migration_kind": "local_alias"
+      },
+      "thinking_level_aliases": {
+        "minimal": "low"
+      }
+    },
+    {
+      "id": "gpt-5-mini-2025-08-07",
+      "provider": "openai",
+      "context_window": 1050000,
+      "frontend": false,
+      "alias_for": "gpt-6.1-terra",
+      "thinking": {
+        "supported": true,
+        "levels": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
+        "default": "medium",
+        "omitted_behavior": "provider_default",
+        "translation": {
+          "kind": "openai_reasoning_effort",
+          "parameter": "reasoning_effort"
+        },
+        "adaptive_thinking": false,
+        "omit_parameters": [
+          "temperature"
+        ]
+      },
+      "metadata": {
+        "release_stage": "retired",
+        "deprecated": "2026-06-11",
+        "retirement": "2026-12-11",
+        "replacement": "gpt-6.1-terra",
+        "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
+        "deprecation_verified": "2026-12-13: authenticated Chat Completions returned HTTP 404 after shutdown.",
+        "replacement_verified": "2026-12-13",
+        "local_substitute": "gpt-6.1-terra",
+        "replacement_note": "Saved legacy minimal effort is sent as low; omitted effort stays omitted.",
+        "migration_kind": "local_alias"
+      },
+      "thinking_level_aliases": {
+        "minimal": "low"
       }
     },
     {
       "id": "gpt-5-nano",
       "provider": "openai",
-      "context_window": 400000,
+      "context_window": 1050000,
       "frontend": false,
-      "alias_for": null,
+      "alias_for": "gpt-6-luna",
       "thinking": {
         "supported": true,
         "levels": [
@@ -1230,30 +1431,60 @@
         ]
       },
       "metadata": {
-        "source": "https://developers.openai.com/api/docs/models/gpt-5-nano",
-        "retrieved": "2026-10-04",
-        "release_stage": "deprecated",
-        "endpoints": [
-          "chat_completions",
-          "responses"
-        ],
-        "max_output_tokens": 128000,
-        "input_modalities": [
-          "text",
-          "image"
-        ],
-        "output_modalities": [
-          "text"
-        ],
-        "wire_verified": "2026-10-04: Chat Completions accepted omission and minimal|low|medium|high; invalid efforts rejected before inference.",
-        "max_input_tokens": 272000,
-        "sampling_note": "Non-default temperature is unsupported on active Chat Completions; the SDK omits temperature even when thinking_level is absent.",
+        "release_stage": "retired",
         "deprecated": "2026-06-11",
         "retirement": "2026-12-11",
         "replacement": "gpt-6-luna",
         "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
-        "deprecation_verified": "2026-11-01: GET /v1/models/gpt-5-nano reports shutdown_date 2026-12-11 for the undated ID itself (not only the dated snapshot); still callable until shutdown.",
-        "replacement_verified": "2026-12-06"
+        "deprecation_verified": "2026-12-13: authenticated Chat Completions returned HTTP 404 after shutdown.",
+        "replacement_verified": "2026-12-13",
+        "local_substitute": "gpt-6-luna",
+        "replacement_note": "Saved legacy minimal effort is sent as low; omitted effort stays omitted.",
+        "migration_kind": "local_alias"
+      },
+      "thinking_level_aliases": {
+        "minimal": "low"
+      }
+    },
+    {
+      "id": "gpt-5-nano-2025-08-07",
+      "provider": "openai",
+      "context_window": 1050000,
+      "frontend": false,
+      "alias_for": "gpt-6-luna",
+      "thinking": {
+        "supported": true,
+        "levels": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ],
+        "default": "medium",
+        "omitted_behavior": "provider_default",
+        "translation": {
+          "kind": "openai_reasoning_effort",
+          "parameter": "reasoning_effort"
+        },
+        "adaptive_thinking": false,
+        "omit_parameters": [
+          "temperature"
+        ]
+      },
+      "metadata": {
+        "release_stage": "retired",
+        "deprecated": "2026-06-11",
+        "retirement": "2026-12-11",
+        "replacement": "gpt-6-luna",
+        "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
+        "deprecation_verified": "2026-12-13: authenticated Chat Completions returned HTTP 404 after shutdown.",
+        "replacement_verified": "2026-12-13",
+        "local_substitute": "gpt-6-luna",
+        "replacement_note": "Saved legacy minimal effort is sent as low; omitted effort stays omitted.",
+        "migration_kind": "local_alias"
+      },
+      "thinking_level_aliases": {
+        "minimal": "low"
       }
     },
     {
@@ -4269,6 +4500,88 @@
           "candidate_count"
         ]
       }
+    },
+    {
+      "id": "gpt-5-pro",
+      "provider": "openai",
+      "context_window": 400000,
+      "frontend": false,
+      "alias_for": null,
+      "thinking": {
+        "supported": false,
+        "levels": [],
+        "default": null,
+        "omitted_behavior": "no_provider_parameter",
+        "translation": null,
+        "adaptive_thinking": false,
+        "omit_parameters": []
+      },
+      "metadata": {
+        "source": "https://developers.openai.com/api/docs/models/gpt-5-pro",
+        "retrieved": "2026-10-04",
+        "release_stage": "retired",
+        "endpoints": [
+          "responses"
+        ],
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "chat_completions_tool_note": "Retired Responses-only model. No VectorVault Chat Completions substitute.",
+        "wire_verified": "2026-10-04: Chat Completions returned 404: not a chat model.",
+        "deprecated": "2026-06-11",
+        "retirement": "2026-12-11",
+        "replacement": "gpt-6.2-sol",
+        "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
+        "deprecation_verified": "2026-12-13: authenticated Responses returned HTTP 404 after shutdown.",
+        "replacement_note": "OpenAI recommends gpt-6.2-sol with reasoning.mode: pro in the Responses API; not an equivalent Chat Completions route.",
+        "replacement_verified": "2026-12-13",
+        "chat_unavailable_reason": "This Responses-only model retired on 2026-12-11. Select a current model for VectorVault chat, or use gpt-6.2-sol with reasoning.mode: pro directly in the OpenAI Responses API. VectorVault Chat Completions does not offer Pro mode."
+      }
+    },
+    {
+      "id": "gpt-5-pro-2025-10-06",
+      "provider": "openai",
+      "context_window": 400000,
+      "frontend": false,
+      "alias_for": null,
+      "thinking": {
+        "supported": false,
+        "levels": [],
+        "default": null,
+        "omitted_behavior": "no_provider_parameter",
+        "translation": null,
+        "adaptive_thinking": false,
+        "omit_parameters": []
+      },
+      "metadata": {
+        "source": "https://developers.openai.com/api/docs/models/gpt-5-pro",
+        "retrieved": "2026-10-04",
+        "release_stage": "retired",
+        "endpoints": [
+          "responses"
+        ],
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "chat_completions_tool_note": "Retired Responses-only model. No VectorVault Chat Completions substitute.",
+        "wire_verified": "2026-10-04: Chat Completions returned 404: not a chat model.",
+        "deprecated": "2026-06-11",
+        "retirement": "2026-12-11",
+        "replacement": "gpt-6.2-sol",
+        "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
+        "deprecation_verified": "2026-12-13: authenticated Responses returned HTTP 404 after shutdown.",
+        "replacement_note": "OpenAI recommends gpt-6.2-sol with reasoning.mode: pro in the Responses API; not an equivalent Chat Completions route.",
+        "replacement_verified": "2026-12-13",
+        "chat_unavailable_reason": "This Responses-only model retired on 2026-12-11. Select a current model for VectorVault chat, or use gpt-6.2-sol with reasoning.mode: pro directly in the OpenAI Responses API. VectorVault Chat Completions does not offer Pro mode."
+      }
     }
   ],
   "lists": {
@@ -4304,6 +4617,7 @@
       "gpt-6.1-terra",
       "o3",
       "o4-mini",
+      "gpt-6.3-astra",
       "gpt-6.2-astra",
       "gpt-6.2-sol"
     ],
@@ -4330,6 +4644,7 @@
       "gpt-5-mini",
       "gpt-5-nano",
       "chat-latest",
+      "gpt-6.3-astra",
       "gpt-6.2-astra",
       "gpt-6.2-sol"
     ],
@@ -4561,9 +4876,13 @@
     "openai_chat_latest": {
       "url": "https://developers.openai.com/api/docs/models/chat-latest",
       "retrieved": "2026-11-29"
+    },
+    "openai_gpt_6_3_astra": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "retrieved": "2026-12-13"
     }
   },
-  "catalog_date": "2026-12-06",
+  "catalog_date": "2026-12-13",
   "omitted_thinking_level_behavior": "Omit all provider thinking/reasoning fields and preserve historical provider defaults.",
-  "catalog_version": "2026-12-06"
+  "catalog_version": "2026-12-13"
 }

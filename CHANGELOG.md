@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.4.9.39 - 2026-12-13
+
+- Add GPT-6.3 Astra as an explicit choice without changing the default. Chat Completions accepts text/image input, streaming, and the reasoning levels `low`, `medium`, `high`, `xhigh`; the SDK does not carry Responses-only features onto the chat route.
+- Route the December 11 retirement of GPT-5, GPT-5 Mini, GPT-5 Nano and o3, including dated snapshots, to their documented successors. Omitted effort stays omitted; legacy Mini/Nano `minimal` effort translates to `low` only on the retired aliases.
+- Keep retired GPT-5 Pro and o3 Pro IDs visible only as compatibility metadata. Chat requests fail with an actionable migration message instead of silently routing to standard Sol.
+
 ## 7.4.9.38 - 2026-12-06
 
 - Route both retired Claude Sonnet 4.5 IDs to Claude Sonnet 5.5 on the direct Claude API, keeping them out of current selectors and preserving omitted thinking and effort. The substitute itself defaults to adaptive thinking.

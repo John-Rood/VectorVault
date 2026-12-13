@@ -60,6 +60,14 @@ def _validate_catalog(catalog: Dict[str, Any]) -> None:
             raise ModelCapabilityError(f"Unknown alias target {alias!r} for model {model!r}")
         if alias and index[alias]["provider"] != entry["provider"]:
             raise ModelCapabilityError(f"Cross-provider alias target {alias!r} for model {model!r}")
+        level_aliases = entry.get("thinking_level_aliases", {})
+        if level_aliases and (
+            not alias or entry["frontend"] or not isinstance(level_aliases, dict)
+            or any(old not in entry["thinking"]["levels"]
+                   or new not in index[alias]["thinking"]["levels"]
+                   for old, new in level_aliases.items())
+        ):
+            raise ModelCapabilityError(f"Invalid legacy thinking translation for model {model!r}")
         seen = set()
         while alias:
             if alias in seen:
@@ -124,14 +132,26 @@ def resolve_model_alias(model: Optional[str], *, allow_unknown: bool = False) ->
     return current
 
 
+def _effective_metadata(entry: Dict[str, Any], resolved: Dict[str, Any]) -> Dict[str, Any]:
+    metadata = resolved.get("metadata", {})
+    if entry.get("metadata", {}).get("migration_kind") == "local_alias":
+        return {**metadata, **entry["metadata"]}
+    return metadata
+
+
 def get_model_capability(model: Optional[str]) -> Dict[str, Any]:
     """Return copied capability metadata for a model or alias."""
     requested = model or "default"
     if requested == "Default":
         requested = "default"
     resolved = resolve_model_alias(requested)
-    source = _index()[resolved]
-    result = copy.deepcopy(source)
+    index = _index()
+    result = index[resolved]
+    entry = index.get(requested, result)
+    result["metadata"] = _effective_metadata(entry, result)
+    if entry.get("thinking_level_aliases"):
+        # Restore the saved effort choices without advertising them on the replacement.
+        result["thinking"] = entry["thinking"]
     result["requested_model"] = requested
     result["resolved_model"] = resolved
     return result
@@ -167,20 +187,28 @@ def validate_thinking_level(model: Optional[str], thinking_level: Optional[str])
     Omission is deliberately preserved as ``None`` so existing callers continue
     to use each provider's pre-existing default behavior.
     """
+    ensure_chat_available(model)
     # Omission is a true no-op, including for user-supplied fine-tuned model IDs.
     # This preserves the package's historical support for models not in its catalog.
     if thinking_level is None or thinking_level == "":
         return None
-    resolve_model_alias(model)
+    capability = get_model_capability(model)
     normalized = str(thinking_level).strip().lower()
-    allowed = list_thinking_levels(model)
+    allowed = capability["thinking"]["levels"]
     if normalized not in allowed:
         rendered = ", ".join(allowed) if allowed else "none"
         raise ModelCapabilityError(
             f"Thinking level {thinking_level!r} is not supported by model {model!r}; "
             f"allowed values: {rendered}"
         )
-    return normalized
+    return _LEGACY_THINKING_ALIASES.get(model, {}).get(normalized, normalized)
+
+
+def ensure_chat_available(model: Optional[str]) -> None:
+    """Reject cataloged non-routable IDs without blocking private model IDs."""
+    reason = _CHAT_UNAVAILABLE.get(model)
+    if reason:
+        raise ModelCapabilityError(f"Model {model!r}: {reason}")
 
 
 def translate_thinking_level(model: Optional[str], thinking_level: Optional[str]) -> Dict[str, Any]:
@@ -210,7 +238,7 @@ def get_provider_thinking_kwargs(model: Optional[str], thinking_level: Optional[
 
 
 def should_omit_parameter(model: Optional[str], thinking_level: Optional[str], parameter: str) -> bool:
-    """Return whether an explicit level requires omission of a sampling field."""
+    """Return whether an explicit level requires omission of a request field."""
     level = validate_thinking_level(model, thinking_level)
     if level is None:
         return False
@@ -326,10 +354,21 @@ OPENAI_NO_TEMPERATURE_LIST = _lists["OPENAI_NO_TEMPERATURE_LIST"]
 ANTHROPIC_NO_TEMPERATURE_LIST = _lists["ANTHROPIC_NO_TEMPERATURE_LIST"]
 GEMINI_MULTIMODAL_MODELS = _lists["GEMINI_MULTIMODAL_MODELS"]
 GEMINI_THINKING_MODELS = _lists["GEMINI_THINKING_MODELS"]
+_entries = _index()
+_LEGACY_THINKING_ALIASES = {
+    name: entry["thinking_level_aliases"]
+    for name, entry in _entries.items() if entry.get("thinking_level_aliases")
+}
+_CHAT_UNAVAILABLE = {
+    name: entry["metadata"]["chat_unavailable_reason"]
+    for name, entry in _entries.items() if entry.get("metadata", {}).get("chat_unavailable_reason")
+}
 MODEL_METADATA = {
-    entry["id"]: {
-        **copy.deepcopy(entry.get("metadata", {})),
+    name: {
+        **copy.deepcopy(_effective_metadata(entry, _entries[entry["alias_for"]])
+                        if entry.get("metadata", {}).get("migration_kind") == "local_alias"
+                        else entry.get("metadata", {})),
         "context_window": entry["context_window"],
     }
-    for entry in load_model_catalog()["models"]
+    for name, entry in _entries.items()
 }

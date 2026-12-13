@@ -1,0 +1,5 @@
+# GPT-6.3 Astra and OpenAI December 11 retirement
+
+The model card spans several OpenAI endpoints. Authenticated Chat Completions probes accepted omission and `low|medium|high|xhigh`, text/image and streaming. They rejected `none|minimal|max`, non-default temperature, `top_p` and tools with reasoning. Keep the active catalog scoped to Chat Completions and retain the prior product defaults. The four chat families and the two Responses-only Pro families (including dated variants) returned 404 on their original endpoint after December 11.
+
+Validate against the saved ID before resolving the alias. Mini/Nano's `minimal` is a saved value, not a supported effort on Terra/Luna: convert only on those retired aliases and serialize their legacy choices for clients rehydrating saved flows. Omission is not `low` and still sends no field. Preserve retired-only Pro labels and migration advice without forwarding or silently downgrading requests. Flow editors that load only the current picker still need a separate compatibility-metadata fetch for saved hidden models.

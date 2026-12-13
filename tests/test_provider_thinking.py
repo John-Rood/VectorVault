@@ -353,13 +353,13 @@ def test_october_new_models_stream_nonstream_and_omission_parameter_contracts():
     'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano',
 ])
 def test_restored_openai_family_stream_nonstream_payloads(model):
-    from vectorvault.model_catalog import list_thinking_levels
+    from vectorvault.model_catalog import list_thinking_levels, resolve_model_alias, validate_thinking_level
     platform, recorder = _openai_platform()
     for level in list_thinking_levels(model):
         assert platform.make_call([], model, temperature=.8, thinking_level=level) == 'complete'
         assert list(platform.stream_call([], model, temperature=.8, thinking_level=level)) == ['streamed']
-        assert recorder.calls[-2] == {'model': model, 'messages': [], 'reasoning_effort': level}
-        assert recorder.calls[-1] == {'model': model, 'messages': [], 'stream': True, 'reasoning_effort': level}
+        assert recorder.calls[-2] == {'model': resolve_model_alias(model), 'messages': [], 'reasoning_effort': validate_thinking_level(model, level)}
+        assert recorder.calls[-1] == {'model': resolve_model_alias(model), 'messages': [], 'stream': True, 'reasoning_effort': validate_thinking_level(model, level)}
     before=len(recorder.calls)
     with pytest.raises(ModelCapabilityError):
         platform.make_call([], model, thinking_level='max')
@@ -395,14 +395,14 @@ def test_retired_o4_mini_resolves_to_substitute_and_still_omits_temperature():
     'gpt-5.6-luna','gpt-6-astra','gpt-6-sol','gpt-6-luna','chat-latest',
 ])
 def test_omitted_thinking_keeps_reasoning_omitted_and_drops_unsupported_sampling(model):
-    from vectorvault.ai import OPENAI_NO_TEMPERATURE_LIST
+    from vectorvault.ai import LATEST_MODELS_MAP, OPENAI_NO_TEMPERATURE_LIST
     platform, recorder = _openai_platform()
     platform.no_temperature_list = OPENAI_NO_TEMPERATURE_LIST
     assert platform.make_call([], model, temperature=.8) == 'complete'
     assert list(platform.stream_call([], model, temperature=.8)) == ['streamed']
     assert recorder.calls == [
-        {'model': model, 'messages': []},
-        {'model': model, 'messages': [], 'stream': True},
+        {'model': LATEST_MODELS_MAP.get(model, model), 'messages': []},
+        {'model': LATEST_MODELS_MAP.get(model, model), 'messages': [], 'stream': True},
     ]
 
 

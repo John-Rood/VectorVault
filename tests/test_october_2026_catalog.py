@@ -91,7 +91,7 @@ def test_existing_stable_families_have_wire_verified_efforts(model, levels, defa
     # deprecated: backend/saved-flow only.
     assert (model in get_front_models()) is (model not in {'gpt-5.4-nano', 'o3', 'gpt-5-mini', 'gpt-5-nano'})
     for level in levels:
-        assert translate_thinking_level(model, level) == {'reasoning_effort': level}
+        assert translate_thinking_level(model, level) == {'reasoning_effort': 'low' if level == 'minimal' else level}
     with pytest.raises(ModelCapabilityError):
         translate_thinking_level(model, 'max')
 
@@ -101,7 +101,8 @@ def test_responses_only_o3_pro_is_backend_only_not_a_chat_selector():
     assert 'o3-pro' not in get_front_models()
     assert 'o3-pro' in get_all_models()
     assert get_model_capability('o3-pro')['metadata']['endpoints'] == ['responses']
-    assert translate_thinking_level('o3-pro', None) == {}
+    with pytest.raises(ModelCapabilityError, match='Responses API'):
+        translate_thinking_level('o3-pro', None)
 
 
 def test_gemini_31_flash_lite_native_levels_and_minimal_default():

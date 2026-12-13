@@ -28,10 +28,10 @@ def test_packaged_resource_is_readable_complete_and_defensive():
     raw = json.loads(resource.read_text(encoding="utf-8"))
     assert raw == load_model_catalog()
     assert raw["schema_version"] == 1
-    assert len(raw["models"]) == 116
+    assert len(raw["models"]) == 124
     copied = get_model_thinking_catalog()
     copied["models"].clear()
-    assert len(load_model_catalog()["models"]) == 116
+    assert len(load_model_catalog()["models"]) == 124
 
 
 def test_every_catalog_entry_has_explicit_coherent_thinking_contract():
@@ -51,8 +51,13 @@ def test_every_catalog_entry_has_explicit_coherent_thinking_contract():
         if entry.get("alias_for"):
             assert entry["alias_for"] in ids
         for level in levels:
-            assert validate_thinking_level(entry["id"], level.upper()) == level
+            expected = entry.get("thinking_level_aliases", {}).get(level, level)
+            assert validate_thinking_level(entry["id"], level.upper()) == expected
             assert translate_thinking_level(entry["id"], level)
+        if entry.get("metadata", {}).get("chat_unavailable_reason"):
+            with pytest.raises(ModelCapabilityError):
+                validate_thinking_level(entry["id"], None)
+            continue
         assert validate_thinking_level(entry["id"], None) is None
         assert translate_thinking_level(entry["id"], None) == {}
 

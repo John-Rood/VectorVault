@@ -29,7 +29,9 @@ from .model_catalog import (
     OPENAI_IMG_CAPABLE,
     OPENAI_NO_STREAM_LIST,
     OPENAI_NO_TEMPERATURE_LIST,
+    ensure_chat_available,
     resolve_model_alias,
+    validate_thinking_level,
     should_omit_parameter,
     model_rejects_parameter,
     translate_thinking_level,
@@ -274,11 +276,10 @@ class OpenAIPlatform(LLMPlatform):
     def make_call(self, messages, model, temperature=None, timeout=None, thinking_level=None, **kwargs):
         timeout = timeout
         
-        if model in LATEST_MODELS_MAP:
-            model = LATEST_MODELS_MAP[model]
-
-        # Validate before entering provider exception/retry wrappers or invoking an SDK.
+        # Validate the requested ID before alias resolution: an old saved effort
+        # may require an alias-only translation that must not apply to the target.
         thinking_kwargs = translate_thinking_level(model, thinking_level)
+        model = LATEST_MODELS_MAP.get(model, model)
 
         def call_api(response_queue):
             try:
@@ -289,7 +290,7 @@ class OpenAIPlatform(LLMPlatform):
                 }
                 params.update(thinking_kwargs)
                 # Include temperature only if the model actually supports it
-                if temperature is not None and temperature != 0 and model not in self.no_temperature_list and not should_omit_parameter(model, thinking_level, "temperature"):
+                if temperature is not None and temperature != 0 and model not in self.no_temperature_list and not should_omit_parameter(model, thinking_kwargs.get("reasoning_effort"), "temperature"):
                     params["temperature"] = temperature
                 response = self.client.chat.completions.create(**params)
                 response_queue.put(response.choices[0].message.content)
@@ -308,11 +309,10 @@ class OpenAIPlatform(LLMPlatform):
     def stream_call(self, messages, model, temperature=None, timeout=None, thinking_level=None, **kwargs):
         timeout = timeout
         
-        if model in LATEST_MODELS_MAP:
-            model = LATEST_MODELS_MAP[model]
-
-        # Validate before entering provider exception/retry wrappers or invoking an SDK.
+        # Validate the requested ID before alias resolution: an old saved effort
+        # may require an alias-only translation that must not apply to the target.
         thinking_kwargs = translate_thinking_level(model, thinking_level)
+        model = LATEST_MODELS_MAP.get(model, model)
 
         def call_api():
             try:
@@ -324,7 +324,7 @@ class OpenAIPlatform(LLMPlatform):
                 params.update(thinking_kwargs)
 
                 # Conditionally add temperature if the model supports it
-                if temperature is not None and temperature != 0 and model not in self.no_temperature_list and not should_omit_parameter(model, thinking_level, "temperature"):
+                if temperature is not None and temperature != 0 and model not in self.no_temperature_list and not should_omit_parameter(model, thinking_kwargs.get("reasoning_effort"), "temperature"):
                     params["temperature"] = temperature if temperature else 0
 
                 # If streaming is allowed for this model
@@ -373,6 +373,7 @@ class OpenAIPlatform(LLMPlatform):
             return None
 
     def model_check(self, token_count, model):
+        ensure_chat_available(model)
         # Handle 'default' model - return the actual default model name
         if model == 'default':
             return self.model_token_limits['default']
@@ -385,6 +386,7 @@ class OpenAIPlatform(LLMPlatform):
                 model_name: tokens 
                 for model_name, tokens in self.model_token_limits.items() 
                 if isinstance(tokens, int) and tokens >= token_count
+                and not MODEL_METADATA.get(model_name, {}).get("chat_unavailable_reason")
             }
             
             if model in suitable_models:
@@ -1492,6 +1494,7 @@ class LLMClient:
         model = model if model else self.default_model
         
         if model in LATEST_MODELS_MAP:
+            thinking_level = validate_thinking_level(model, thinking_level)
             model = LATEST_MODELS_MAP[model]
             
         token_count = self.platform.get_tokens(str(history) + str(user_input) + str(prompt_template))

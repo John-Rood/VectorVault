@@ -80,17 +80,21 @@ DEC_11_SHUTDOWNS = {
 
 
 @pytest.mark.parametrize('model,replacement', sorted(DEC_11_SHUTDOWNS.items()))
-def test_dec_11_shutdown_ids_leave_selectors_but_still_call_themselves(model, replacement):
+def test_dec_11_shutdown_ids_remain_in_compatibility_catalog(model, replacement):
     assert model not in get_front_models()
     assert model in get_all_models()
-    # Still callable upstream until 2026-12-11, so not aliased yet.
-    assert model not in LATEST_MODELS_MAP
-    assert resolve_model_alias(model) == model
+    if model == 'o3-pro':
+        assert model not in LATEST_MODELS_MAP
+        assert resolve_model_alias(model) == model
+        with pytest.raises(ModelCapabilityError, match='Responses API'):
+            validate_thinking_level(model, None)
+    else:
+        assert resolve_model_alias(model) == replacement
+        assert validate_thinking_level(model, None) is None
     metadata = MODEL_METADATA[model]
-    assert metadata['release_stage'] == 'deprecated'
+    assert metadata['release_stage'] == 'retired'
     assert metadata['retirement'] == '2026-12-11'
     assert metadata['replacement'] == replacement
-    assert validate_thinking_level(model, None) is None
 
 
 @pytest.mark.parametrize('model,levels', [
@@ -103,7 +107,7 @@ def test_saved_flows_on_hidden_dec_11_models_keep_exact_levels(model, levels):
     platform, recorder = _openai_platform()
     for level in levels:
         assert platform.make_call([], model, thinking_level=level) == 'complete'
-        assert recorder.calls[-1] == {'model': model, 'messages': [], 'reasoning_effort': level}
+        assert recorder.calls[-1] == {'model': DEC_11_SHUTDOWNS[model], 'messages': [], 'reasoning_effort': 'low' if level == 'minimal' else level}
 
 
 RETIRED_CLAUDE = {

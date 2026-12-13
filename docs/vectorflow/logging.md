@@ -469,7 +469,7 @@
 **Vault Operations:**
 ```json
 {"message": "Vault Change: old_vault → new_vault"}
-{"message": "Model Platform Change: gpt-3.5-turbo → gpt-4"}
+{"message": "Model Platform Change: gpt-6-luna → gemini-4-neon || get_vault time: 0.15 seconds"}
 {"message": "get vault time: 0.15 seconds"}
 ```
 
